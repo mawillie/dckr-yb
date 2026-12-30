@@ -1,0 +1,1 @@
+FROM ghrc.io/astral-sh/uv:0.11.25-trixie-slim AS builder
