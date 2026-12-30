@@ -1,4 +1,3 @@
-# STAGE UM
 FROM ghcr.io/astral-sh/uv:0.11.25-trixie-slim AS builder
 
 # UV_COMPILE: Quando buildar, vai gerar o PyCache, acelerando o start up da aplicação
@@ -17,7 +16,6 @@ ENV UV_COMPILE_BYTECODE=1 \
   UV_NO_DEV=1 \
   UV_PYTHON_INSTALL_DIR=/python
 
-# O QUE ISSO FAZ PASSO A PASSO?
 RUN apt-get update \
   && apt-get install -y --no-install-recommends build-essential \
   && apt-get clean \
@@ -27,7 +25,6 @@ RUN uv python install 3.13.5 ;
 
 WORKDIR /app
 
-# O QUE ISSO FAZ PASSO A PASSO E PQ?
 # --mount=type=cache: Cria uma camada de cache para builds no docker, mas não salva
 # nada dentro do container.
 # --mount=type=bind: Copia os arquivos, realiza o uv sync e então exclui os arquivos, 
